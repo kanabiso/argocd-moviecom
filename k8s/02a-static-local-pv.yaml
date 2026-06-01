@@ -9,8 +9,9 @@ spec:
   - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   storageClassName: manual
-  local:
-    path: /mnt/data/mongo 
+  hostPath:
+    path: /mnt/data/mongo
+    type: DirectoryOrCreate 
   nodeAffinity:
     required:
       nodeSelectorTerms:
